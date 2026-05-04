@@ -74,7 +74,7 @@ Ask a short question only when the model is missing, the harness exposes multipl
 4. Preserve the comment exactly as written, if provided.
 5. Infer `useCase`, `interface`, and `toolId` only when confidence is high.
 6. Run `vtcli opinion add` with the smallest correct set of flags.
-7. Show the result clearly.
+7. Show the submitted result clearly, including the current sentiment details that `vtcli` prints when available.
 
 ## Command patterns
 
@@ -101,6 +101,14 @@ vtcli opinion add \
   --tool-id <tool-id> \
   --comment "<exact human comment>"
 ```
+
+Fetch current sentiment without submitting a rating:
+
+```bash
+vtcli model sentiment --model <model-identifier>
+```
+
+When reporting a successful rating, include the current sentiment summary from the command output, for example the label, percent, recent rating count, and positive/neutral/negative breakdown. If `vtcli` says current sentiment is unavailable, mention that plainly instead of inventing the missing details.
 
 ## When to ask instead of infer
 
