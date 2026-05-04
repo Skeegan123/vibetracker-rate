@@ -1,0 +1,23 @@
+{
+  "skill_name": "vibetracker-rate",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rate this Claude Code session as bad and keep the comment exactly as I wrote it: \"It kept editing the wrong files and then explaining the wrong fix.\"",
+      "expected_output": "The skill should map the rating to -1, preserve the comment exactly, and avoid inventing extra comment metadata.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Please log this as okay for gpt-5.4. No comment. This was a mixed coding session with some good edits and some drift.",
+      "expected_output": "The skill should submit score 0 for model gpt-5.4 without adding a comment and without asking unnecessary follow-up questions.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Can you send a positive Vibetracker rating for the model from this Codex run? Comment should be exactly: \"Fast and useful, but only because I corrected it twice early on.\"",
+      "expected_output": "The skill should preserve the exact comment, map the rating to 1, and only infer Codex-related context if the model and interface are actually clear from the transcript.",
+      "files": []
+    }
+  ]
+}
