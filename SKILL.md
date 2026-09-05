@@ -1,6 +1,6 @@
 ---
 name: vibetracker-rate
-description: Submit honest Vibetracker feedback about an AI session through `vtcli`. Use this skill whenever the user wants to rate a model or agent session, record good/okay/bad feedback, explain that a model performed unusually well or poorly, or send post-session feedback from Claude Code, Codex, Cursor, OpenCode, or another agent harness, even if they do not mention Vibetracker by name.
+description: "Submit a user-requested AI-session rating to Vibetracker with vtcli, preserving the user’s exact comment."
 license: MIT
 compatibility: Requires vtcli for submission; vtcli requires Node.js 18 or later and a Vibetracker API key or browser login.
 ---
@@ -68,7 +68,7 @@ Ask a short question only when the model is missing, the harness exposes multipl
 
 ## Submission workflow
 
-1. Identify the user's intended sentiment.
+1. Establish that the user requested a rating submission. Casual praise or criticism alone is not a submission request. Identify the intended sentiment.
 2. Convert it to `-1`, `0`, or `1`.
 3. Choose the best available model identifier from the harness or user request.
 4. Preserve the comment exactly as written, if provided.
@@ -116,8 +116,9 @@ Ask one short question if any of these are true:
 
 - the model slug is missing or ambiguous
 - the user seems unsure whether the rating should be positive, neutral, or negative
-- two different interfaces or tools could plausibly apply
-- the user appears to want a custom context value that may not be supported
+- the user explicitly requires a custom context value that the CLI rejects
+
+Omit ambiguous optional interfaces or tools. Do not block a valid rating to collect optional metadata.
 
 ## Setup and auth
 
